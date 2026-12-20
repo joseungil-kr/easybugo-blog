@@ -2,6 +2,7 @@
 title: "시어머니상 부고 문자 양식"
 description: "며느리가 시어머니의 부고를 알릴 때 쓰는 문자 양식입니다."
 date: 2026-08-22
+lastmod: 2026-10-29
 categories: ["관계별 부고 문자"]
 lead: "가족 공동 부고 제목에 [모친상]을 쓰는 예시가 있지만, 모든 발신 상황에 적용되는 유일한 표준이라고 단정할 수는 없습니다."
 slug: "mother-in-law-by-marriage-obituary"

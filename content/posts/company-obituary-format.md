@@ -2,6 +2,7 @@
 title: "회사 부고 문자 양식"
 description: "회사(법인) 명의로 보내는 부고 문자 양식을 정리했습니다."
 date: 2026-08-22
+lastmod: 2026-10-29
 categories: ["관계별 부고 문자"]
 lead: "임직원이나 임직원 가족의 부고를 회사 명의로 알릴 때 쓰는 양식입니다."
 slug: "company-obituary-format"

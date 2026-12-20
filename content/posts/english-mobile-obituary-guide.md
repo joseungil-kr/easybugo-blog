@@ -2,6 +2,7 @@
 title: "해외 거주 가족·친지용 영문 모바일 부고장 작성 가이드"
 description: "해외에 거주하는 친척, 외국인 동료 및 다국적 지인들에게 전달하는 영문 부고(Obituary) 표준 템플릿과 작성법을 정리했습니다."
 date: 2026-09-21
+lastmod: 2026-10-17
 categories: ["부고 문자"]
 lead: "해외 친지나 외국인 직장 동료에게 영문으로 부고를 알려야 할 때 필요한 표준 영문 부고 템플릿을 제공합니다."
 slug: "english-mobile-obituary-guide"

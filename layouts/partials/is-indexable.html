@@ -1,0 +1,7 @@
+{{- $ok := true -}}
+{{- $noindexTerms := slice "사망 직후·서류" "근조화환" "49재·제사" "조문 예절" -}}
+{{- if eq .Kind "taxonomy" -}}{{- $ok = false -}}{{- end -}}
+{{- if eq .Type "regions" -}}{{- $ok = false -}}{{- end -}}
+{{- if and (eq .Kind "term") (in $noindexTerms .Data.Term) -}}{{- $ok = false -}}{{- end -}}
+{{- if findRE "/page/[0-9]+/$" .RelPermalink -}}{{- $ok = false -}}{{- end -}}
+{{- return $ok -}}

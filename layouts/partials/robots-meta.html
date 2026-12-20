@@ -1,0 +1,13 @@
+{{- $p := .p -}}
+{{- $pn := .pn | default 1 -}}
+{{- $ok := true -}}
+{{- $noindexTerms := slice "사망 직후·서류" "근조화환" "49재·제사" "조문 예절" -}}
+{{- if eq $p.Kind "taxonomy" -}}{{- $ok = false -}}{{- end -}}
+{{- if eq $p.Type "regions" -}}{{- $ok = false -}}{{- end -}}
+{{- if and (eq $p.Kind "term") (in $noindexTerms $p.Data.Term) -}}{{- $ok = false -}}{{- end -}}
+{{- if gt $pn 1 -}}{{- $ok = false -}}{{- end -}}
+{{- if $ok -}}
+<meta name="robots" content="index,follow">
+{{- else -}}
+<meta name="robots" content="noindex,follow">
+{{- end -}}

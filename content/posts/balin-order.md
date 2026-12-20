@@ -2,6 +2,7 @@
 title: "발인 순서 — 당일 진행되는 순서"
 description: "발인 당일 어떤 순서로 진행되는지 정리했습니다."
 date: 2026-08-22
+lastmod: 2026-10-17
 categories: ["화장·장지"]
 lead: "발인 당일, 빈소를 나서기까지 어떤 순서로 진행되는지 정리했습니다."
 slug: "balin-order"

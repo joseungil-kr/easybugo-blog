@@ -1,11 +1,32 @@
 {{ define "title" }}{{ .Title }} — 주소·전화·주차 | 이지부고{{ end }}
 {{ define "meta" }}
+{{ partial "robots-meta.html" (dict "p" . "pn" 1) }}
 <meta name="description" content="{{ .Description }}">
 <meta property="og:title" content="{{ .Title }}">
 <meta property="og:description" content="{{ .Description }}">
 <meta property="og:image" content="https://easybugo.com/img/og-obit.png">
 <meta property="og:url" content="{{ partial "canonical-url.html" . }}">
 <meta property="og:type" content="website">
+{{ end }}
+{{ define "schema" }}
+{{ $p := .Params }}
+{{ $slug := $p.label }}
+{{ $items := slice }}
+{{ range $i, $it := $p.items }}
+{{ $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "name" $it.name) }}
+{{ end }}
+{{ $list := dict "@type" "ItemList" "name" (printf "%s %s" $p.label .Title) "numberOfItems" (len $p.items) "itemListElement" $items }}
+{{ $page := dict "@type" "CollectionPage" "@id" (printf "%s#webpage" .Permalink) "name" .Title "description" .Description "url" .Permalink "inLanguage" "ko-KR" "isPartOf" (dict "@type" "WebSite" "@id" "https://blog.easybugo.com/#website" "name" "이지부고 장례정보" "url" "https://blog.easybugo.com/") "mainEntity" $list }}
+{{ $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "이지부고 장례정보" "item" "https://blog.easybugo.com/") (dict "@type" "ListItem" "position" 2 "name" $p.label "item" (printf "https://blog.easybugo.com/%s/" $slug)) }}
+{{ if $p.sigungu }}
+{{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 3 "name" $p.sido "item" (printf "https://blog.easybugo.com/%s/%s/" $slug $p.sido)) }}
+{{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 4 "name" .Title "item" .Permalink) }}
+{{ else }}
+{{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink) }}
+{{ end }}
+{{ $crumb := dict "@type" "BreadcrumbList" "itemListElement" $crumbs }}
+{{ $schema := dict "@context" "https://schema.org" "@graph" (slice $page $crumb) }}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
 {{ end }}
 {{ define "main" }}
 {{ $p := .Params }}

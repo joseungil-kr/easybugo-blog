@@ -1,5 +1,6 @@
 {{ define "title" }}{{ .Title }} | 이지부고{{ end }}
 {{ define "meta" }}
+{{ partial "robots-meta.html" (dict "p" . "pn" 1) }}
 {{ $d := index site.Data.regions .Section }}
 <meta name="description" content="전국 {{ $d.label }} {{ $d.total }}곳을 시·도별로 정리했습니다. 주소·전화번호·주차·편의시설을 한눈에 확인하세요.">
 <meta property="og:title" content="{{ .Title }}">
@@ -7,6 +8,19 @@
 <meta property="og:image" content="https://easybugo.com/img/og-obit.png">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:type" content="website">
+{{ end }}
+{{ define "schema" }}
+{{ $d := index site.Data.regions .Section }}
+{{ $desc := printf "전국 %s %d곳을 시·도별로 정리했습니다. 주소·전화번호·주차·편의시설을 한눈에 확인하세요." $d.label (int $d.total) }}
+{{ $items := slice }}
+{{ range $i, $s := $d.sido }}
+{{ $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "name" $s.title "url" (printf "https://blog.easybugo.com%s" $s.url)) }}
+{{ end }}
+{{ $list := dict "@type" "ItemList" "name" (printf "%s 시·도별 목록" $d.label) "numberOfItems" (len $d.sido) "itemListElement" $items }}
+{{ $page := dict "@type" "CollectionPage" "@id" (printf "%s#webpage" .Permalink) "name" .Title "description" $desc "url" .Permalink "inLanguage" "ko-KR" "isPartOf" (dict "@type" "WebSite" "@id" "https://blog.easybugo.com/#website" "name" "이지부고 장례정보" "url" "https://blog.easybugo.com/") "mainEntity" $list }}
+{{ $crumb := dict "@type" "BreadcrumbList" "itemListElement" (slice (dict "@type" "ListItem" "position" 1 "name" "이지부고 장례정보" "item" "https://blog.easybugo.com/") (dict "@type" "ListItem" "position" 2 "name" $d.label "item" .Permalink)) }}
+{{ $schema := dict "@context" "https://schema.org" "@graph" (slice $page $crumb) }}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
 {{ end }}
 {{ define "main" }}
 {{ $d := index site.Data.regions .Section }}

@@ -1,13 +1,23 @@
 {{ define "title" }}{{ if .IsHome }}이지부고 장례정보{{ else }}{{ .Title }}{{ end }} | 이지부고{{ end }}
 {{ define "meta" }}
-{{ if eq .Kind "taxonomy" }}<meta name="robots" content="noindex,follow">{{ end }}
+{{ $pages := where .Pages "Type" "posts" }}
+{{ if .IsHome }}{{ $pages = where .Site.RegularPages "Type" "posts" }}{{ end }}
+{{ $paginator := .Paginate $pages }}
+{{ partial "robots-meta.html" (dict "p" . "pn" $paginator.PageNumber) }}
 <meta name="description" content="{{ if .IsHome }}{{ .Site.Params.description }}{{ else }}{{ .Title }} 관련 글 모음 — 이지부고에서 정리한 {{ .Title }} 정보입니다.{{ end }}">
 <meta property="og:title" content="{{ if .IsHome }}이지부고 장례정보{{ else }}{{ .Title }}{{ end }}">
 <meta property="og:image" content="https://easybugo.com/img/og-obit.png">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:type" content="website">
 {{ end }}
-{{ define "schema" }}{{ end }}
+{{ define "schema" }}
+{{ if .IsHome }}
+{{ $org := dict "@type" "Organization" "@id" "https://blog.easybugo.com/#organization" "name" "이지부고" "alternateName" "EasyBugo" "url" "https://blog.easybugo.com/" "logo" (dict "@type" "ImageObject" "url" "https://easybugo.com/img/og-obit.png") "sameAs" (slice "https://easybugo.com/") }}
+{{ $website := dict "@type" "WebSite" "@id" "https://blog.easybugo.com/#website" "name" "이지부고 장례정보" "url" "https://blog.easybugo.com/" "inLanguage" "ko-KR" "description" .Site.Params.description "publisher" (dict "@id" "https://blog.easybugo.com/#organization") }}
+{{ $schema := dict "@context" "https://schema.org" "@graph" (slice $org $website) }}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{ end }}
+{{ end }}
 {{ define "main" }}
 <div class="guide-kicker">이지부고 장례정보</div>
 <div class="guide-hero">
